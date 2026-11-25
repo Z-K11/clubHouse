@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="club.css">
+</head>
+<body>
+    <%- include('../partials/nav',{linkData:links}) %>
+    <div class="existingClubs">
+        <% clubs.forEach(club=>{ %>
+            <div class="clubCard">
+                <h1><%= club.name %></h1>
+                <form action="/club/<%= club.id %>/join" method="post">
+                    <div class="inp">
+                        <label for="code">Secret Code:</label>
+                        <input type="password" name="code" id="code">
+                    </div>
+                    <div class="btns">
+                        <button type="submit">Join</button>
+                        <button type="reset">Clear</button>
+                        <a href="/club/<%= club.id %>/view">
+                        View</a>
+                    </div>
+                </form>
+            </div>
+       <%  }) %>
+    </div>
+</body>
+</html>

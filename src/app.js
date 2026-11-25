@@ -8,6 +8,7 @@ import passport from './config/passport.js';
 //importing routers
 import indexRouter from './routers/indexRouter.js';
 import authRouter from './routers/authRouter.js';
+import clubRouter from './routers/clubRouter.js';
 
 // lod env
 loadEnvFile(path.join(import.meta.dirname, 'data.env'));
@@ -44,6 +45,7 @@ app.use(passport.session());
 //set up routers
 app.use('/', indexRouter);
 app.use('/', authRouter);
+app.use('/club', clubRouter);
 
 app.listen(process.env.PORT || 8080, (err) => {
   if (err) {

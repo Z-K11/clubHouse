@@ -1,6 +1,7 @@
 import db from './pool.js';
 const origins = `Error: file origins at ${(import.meta.dirname, import.meta.filename)}`;
 import { encryptPassword } from '../config/encrypter.js';
+import { response } from 'express';
 
 const insertUser = async (f_name, l_name, userName, password) => {
   try {
@@ -35,7 +36,7 @@ const getUser = async (username) => {
 const getById = async (id) => {
   try {
     const { rows } = await db.query(
-      `SELECT id,username FROM users WHERE id = $1`,
+      `SELECT id,username,access,club_id FROM users WHERE id = $1`,
       [id]
     );
     if (!rows[0]) return { ok: false, message: 'No use found' };
@@ -45,4 +46,18 @@ const getById = async (id) => {
     throw err;
   }
 };
-export { insertUser, getUser, getById };
+
+const joinClub = async (club_id, user_id) => {
+  try {
+    const response = await db.query(
+      `UPDATE users SET access = $1,club_id = $2 WHERE 
+      id = $3;`,
+      ['m', club_id, user_id]
+    );
+    return response.rowCount >= 1;
+  } catch (err) {
+    console.log(origins);
+    throw err;
+  }
+};
+export { insertUser, getUser, getById, joinClub };

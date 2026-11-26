@@ -18,4 +18,6 @@ authRouter.get('/failed', authCont.failedLogin);
 
 //log-out user
 authRouter.get('/logout', authCont.logout);
+
+authRouter.get('/authRequired', authCont.reqAuth);
 export default authRouter;

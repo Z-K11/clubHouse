@@ -21,4 +21,19 @@ const getAllClubs = async () => {
   }
 };
 
-export { getAllClubs };
+const fetchSecret = async (id) => {
+  try {
+    const { rows } = await db.query(
+      `SELECT password FROM clubs WHERE id = $1`,
+      [id]
+    );
+    if (!rows.length >= 1)
+      return { ok: false, message: 'No Club found for id' };
+    return { ok: true, club_data: rows[0] };
+  } catch (err) {
+    console.log(origin);
+    throw err;
+  }
+};
+
+export { getAllClubs, fetchSecret };

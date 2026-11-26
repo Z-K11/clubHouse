@@ -91,6 +91,10 @@ const logout = (req, res, next) => {
   });
   res.redirect('/');
 };
+
+const reqAuth = (req, res) => {
+  res.render('partials/login_required', { title: 'Restricted' });
+};
 export {
   getRegistration,
   postRegistration,
@@ -98,4 +102,5 @@ export {
   postLogIn,
   failedLogin,
   logout,
+  reqAuth,
 };

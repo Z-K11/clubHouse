@@ -8,10 +8,24 @@
   </head>
   <body>
     <%- include('../partials/nav',{linkData:links}) %>
+    <!-- No posts exist -->
     <% if (!locals.data) { %>
         <div class="clubEmpty">
             <p>Nothing to see here T.T</p>
         </div>
+    <% } %>
+    <% if(locals.auth) { %>
+      <form action="/club/<%= locals.id %>/post" method="post">
+      <label for="postTitle">Title:</label>
+      <input type="text" name="postTitle" id="postTitle" placeholder="Post title">
+      <div class="messageNote">
+        <div class="inputGroup">
+          <label for="message">Content:</label>
+          <textarea name="message" id="message" rows="3" >Write your content here</textarea>
+        </div>
+        <button type="submit">Post</button>
+      </div>
+    </form>
     <% } %>
   </body>
 </html>

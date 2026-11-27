@@ -50,10 +50,7 @@ const fetchClubPosts = async (club_id, authStat) => {
     WHERE club_id = $1`,
           [club_id]
         );
-    if (rows.length <= 0)
-      return { ok: false, message: 'No data found for req' };
-    console.log(rows);
-    return { ok: true, data: rows };
+    return rows;
   } catch (err) {
     console.log(origin);
     throw err;

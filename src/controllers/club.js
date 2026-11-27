@@ -79,15 +79,18 @@ const homePage = async (req, res, next) => {
   const club_id = req.params.club_id;
   // check user auth status
 
-  const authStat = req.isAuthenticated() && req.user.club_id === club_id;
+  const authStat =
+    req.isAuthenticated() && req.user.club_id === parseInt(club_id);
   try {
     // fetch club messages from db
 
-    const response = await query.fetchClubPosts(club_id, authStat);
-    if (!response.ok) {
-      // no messages found
-      res.render('club/clubHome', { title: 'Home', links: links });
-    }
+    const posts = await query.fetchClubPosts(club_id, authStat);
+    res.render('club/clubHome', {
+      title: 'Home',
+      links: links,
+      id: club_id,
+      auth: authStat,
+    });
   } catch (err) {
     next(err);
   }

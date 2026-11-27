@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="/clubHome.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+  </head>
+  <body>
+    <%- include('../partials/nav',{linkData:links}) %>
+    <% if (!locals.data) { %>
+        <div class="clubEmpty">
+            <p>Nothing to see here T.T</p>
+        </div>
+    <% } %>
+  </body>
+</html>

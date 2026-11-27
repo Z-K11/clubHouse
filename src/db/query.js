@@ -1,7 +1,6 @@
 import db from './pool.js';
 const origins = `Error: file origins at ${(import.meta.dirname, import.meta.filename)}`;
 import { encryptPassword } from '../config/encrypter.js';
-import { response } from 'express';
 
 const insertUser = async (f_name, l_name, userName, password) => {
   try {

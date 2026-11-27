@@ -47,28 +47,50 @@ const join = async (req, res, next) => {
   const club_id = req.params.club_id;
   // fetch club password from the db
 
-  const club_secret = await query.fetchSecret(club_id);
-  if (!club_secret.ok) {
-    // no club found
-    return res.status(400).render('club/viewClub', {
-      title: 'Clubs',
-      links: links,
-      clubs: [{ name: 'No clubs exist', id: null }],
-    });
-  }
-  const check = await verify(req.body.code, club_secret.club_data.password);
+  try {
+    const club_secret = await query.fetchSecret(club_id);
+    if (!club_secret.ok) {
+      // no club found
+      return res.status(400).render('club/viewClub', {
+        title: 'Clubs',
+        links: links,
+        clubs: [{ name: 'No clubs exist', id: null }],
+      });
+    }
+    const check = await verify(req.body.code, club_secret.club_data.password);
 
-  if (!check) {
-    return res.redirect('/');
-  }
-  if (check && req.user.access === 'u' && req.user.club_id === null) {
-    console.log('Joining Club');
-    const updateStat = await joinClub(club_id, req.user.id);
-    if (updateStat)
-      console.log(`Club Joined Successfully ${req.user.username} club_id =
-      ${req.user.club_id}`);
-    res.redirect('/club');
+    // incorrect password redirect root
+    if (!check) {
+      return res.redirect('/');
+    }
+    // assign club to user
+    if (check && req.user.access === 'u' && req.user.club_id === null) {
+      const updateStat = await joinClub(club_id, req.user.id);
+      if (updateStat) res.redirect('/club');
+    }
+  } catch (err) {
+    next(err);
   }
 };
 
-export { view, join };
+// display club's homepage
+
+const homePage = async (req, res, next) => {
+  const club_id = req.params.club_id;
+  // check user auth status
+
+  const authStat = req.isAuthenticated() && req.user.club_id === club_id;
+  try {
+    // fetch club messages from db
+
+    const response = await query.fetchClubPosts(club_id, authStat);
+    if (!response.ok) {
+      // no messages found
+      res.render('club/clubHome', { title: 'Home', links: links });
+    }
+  } catch (err) {
+    next(err);
+  }
+};
+
+export { view, join, homePage };

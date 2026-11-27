@@ -36,4 +36,28 @@ const fetchSecret = async (id) => {
   }
 };
 
-export { getAllClubs, fetchSecret };
+const fetchClubPosts = async (club_id, authStat) => {
+  try {
+    const { rows } = authStat
+      ? await db.query(
+          `SELECT p.id,p.title,p.message,p.created_at AS timeStamp,
+      u.f_name,u.l_name FROM post_board AS p INNER JOIN users AS u ON u.id = p.author_id
+      WHERE p.club_id = $1`,
+          [club_id]
+        )
+      : await db.query(
+          `SELECT id,title,message FROM post_board
+    WHERE club_id = $1`,
+          [club_id]
+        );
+    if (rows.length <= 0)
+      return { ok: false, message: 'No data found for req' };
+    console.log(rows);
+    return { ok: true, data: rows };
+  } catch (err) {
+    console.log(origin);
+    throw err;
+  }
+};
+
+export { getAllClubs, fetchSecret, fetchClubPosts };

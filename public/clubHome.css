@@ -70,6 +70,7 @@ form input {
 }
 textarea {
   padding: 0.5rem 1rem;
+  resize: none;
 }
 .inputGroup label:first-child {
   font-size: 1.6rem;

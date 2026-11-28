@@ -13,6 +13,22 @@
         <div class="clubEmpty">
             <p>Nothing to see here T.T</p>
         </div>
+    <% } else { %>
+      <div class="clubPosts">
+          <% data.forEach(post=>{ %>
+            <div class="postCard">
+              <h1><%= post.title %></h1>
+              <p><%= post.message %></p>
+              <% if (locals.auth) { %>
+                <div class="messageDetails">
+                  <p><%= post.f_name+' '+post.l_name %></p>
+                  <time datetime=""><%= post.timestamp
+                  .toLocaleDateString('en-us',{year:'numeric',month:'long',day:'numeric'}) %></time>
+                </div>
+              <% } %>
+            </div>
+          <% }) %>
+      </div>
     <% } %>
     <% if(locals.auth) { %>
       <form action="/club/<%= locals.id %>/post" method="post">
@@ -21,7 +37,7 @@
       <div class="messageNote">
         <div class="inputGroup">
           <label for="message">Content:</label>
-          <textarea name="message" id="message" rows="3" >Write your content here</textarea>
+          <textarea name="message" id="message" rows="3" placeholder="Write content here"></textarea>
         </div>
         <button type="submit">Post</button>
       </div>

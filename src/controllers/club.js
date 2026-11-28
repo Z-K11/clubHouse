@@ -90,10 +90,30 @@ const homePage = async (req, res, next) => {
       links: links,
       id: club_id,
       auth: authStat,
+      data: posts,
     });
   } catch (err) {
     next(err);
   }
 };
 
-export { view, join, homePage };
+const newMessage = async (req, res, next) => {
+  const authStat = req.isAuthenticated();
+  if (!authStat) return res.redirect('/');
+  const club_id = req.params.club_id;
+  if (req.user.club_id !== parseInt(club_id)) return res.redirect('/club');
+  try {
+    const author_id = req.user.id;
+    const title = req.body.postTitle;
+    const post = req.body.message;
+
+    const postMessage = await query.newPost(title, post, author_id, club_id);
+    if (!postMessage)
+      return res.render('partials/notFound', { title: 'Error' });
+    return res.redirect(`/club/${club_id}/view`);
+  } catch (err) {
+    next(err);
+  }
+};
+
+export { view, join, homePage, newMessage };

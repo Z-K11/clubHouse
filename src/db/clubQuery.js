@@ -57,4 +57,13 @@ const fetchClubPosts = async (club_id, authStat) => {
   }
 };
 
-export { getAllClubs, fetchSecret, fetchClubPosts };
+const newPost = async (title, postMessage, author_id, club_id) => {
+  const response = await db.query(
+    `INSERT INTO post_board(title,message,author_id,club_id)
+    VALUES ($1,$2,$3,$4)`,
+    [title, postMessage, author_id, club_id]
+  );
+  return response.rowCount >= 1;
+};
+
+export { getAllClubs, fetchSecret, fetchClubPosts, newPost };
